@@ -1,12 +1,30 @@
 # Invoice-api.xhub for Magento 2 / Adobe Commerce
 
+[![CI](https://github.com/xhubio/magento2-invoice-api-xhub/actions/workflows/ci.yml/badge.svg)](https://github.com/xhubio/magento2-invoice-api-xhub/actions/workflows/ci.yml)
+[![License: OSL-3.0](https://img.shields.io/badge/License-OSL%203.0-blue.svg)](https://opensource.org/licenses/OSL-3.0)
+[![Magento 2.4.4 – 2.4.7](https://img.shields.io/badge/Magento-2.4.4%20–%202.4.7-orange.svg)](https://magento.com)
+[![PHP 8.1 – 8.3](https://img.shields.io/badge/PHP-8.1%20–%208.3-777bb4.svg)](https://www.php.net)
+
 Generate compliant e-invoices (PDF, XRechnung 3.0, ZUGFeRD 2.3/2.4) from Magento orders via the [invoice-api.xhub.io](https://invoice-api.xhub.io) service.
 
 - **Live formats today**: PDF, XRechnung 3.0 (DE B2G), ZUGFeRD 2.3/2.4 (DE/AT hybrid PDF+XML)
 - **Coming Q3 2026**: Factur-X, FatturaPA, Facturae, ebInterface, UBL, ISDOC, NAV
-- **License**: GPL-2.0-or-later
+- **License**: OSL-3.0 (Open Software License 3.0) — the Adobe Commerce Marketplace standard
 - **Module ID**: `Xhubio_InvoiceApiXhub`
 - **Composer package**: `xhubio/magento2-invoice-api-xhub`
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Admin Dashboard](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/01-admin-dashboard.png) | ![All settings expanded](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/02-settings-section.png) |
+| Admin Dashboard after the plugin processed two test orders | Stores → Configuration → Sales → Invoice-api.xhub — all three sections expanded |
+| ![General settings](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/03-settings-general.png) | ![Seller details with bank fields](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/06-seller-bank-fields.png) |
+| General settings: API key, format, trigger, number format | Seller Details with IBAN/BIC fields (required for ZUGFeRD B2B) |
+| ![Orders list](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/04-orders-list.png) | ![Order detail with metabox](https://raw.githubusercontent.com/xhubio/magento2-invoice-api-xhub/main/assets/screenshots/05-order-detail-with-metabox.png) |
+| Sales → Orders list | Order detail page with the Invoice-api.xhub metabox |
+
+A 16-page PDF User-Guide with all installation, configuration and troubleshooting steps lives at [`docs/Invoice-api-xhub-User-Guide-v1.0.0.pdf`](docs/Invoice-api-xhub-User-Guide-v1.0.0.pdf).
 
 ## Requirements
 
@@ -118,11 +136,11 @@ Hard-delete of orders is uncommon (tax retention rules — UStG: 10 years), but 
 
 ## Business model
 
-Free MIT-licensed connector. The paid product is the **invoice-api.xhub.io** service — your API key represents your service subscription. See `docs/BUSINESS-MODEL.md` for details.
+Free open-source connector (OSL-3.0). The paid product is the **invoice-api.xhub.io** service — your API key represents your service subscription. See `docs/BUSINESS-MODEL.md` for details.
 
 ## License
 
-GPL-2.0-or-later. See `LICENSE.md`.
+OSL-3.0 (Open Software License 3.0) — the Adobe Commerce Marketplace standard license. See `LICENSE.md` for the full text.
 
 ## Support
 

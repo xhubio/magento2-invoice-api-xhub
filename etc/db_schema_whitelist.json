@@ -1,0 +1,31 @@
+{
+    "xhubio_invoice_seq": {
+        "column": {
+            "period": true,
+            "current": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "xhubio_invoice_meta": {
+        "column": {
+            "id": true,
+            "order_id": true,
+            "invoice_number": true,
+            "format": true,
+            "country": true,
+            "template_id": true,
+            "api_hash": true,
+            "filename": true,
+            "file_path": true,
+            "generated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "XHUBIO_INVOICE_META_ORDER_ID": true,
+            "XHUBIO_INVOICE_META_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    }
+}

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: composer-validate + phpcs (Magento2)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-publish
+
+      - name: Install Magento Coding Standard
+        run: |
+          composer require --dev magento/magento-coding-standard --no-interaction --no-scripts
+          vendor/bin/phpcs --config-set installed_paths vendor/magento/magento-coding-standard
+
+      - name: Run phpcs (severity 10 only — Marketplace blocker level)
+        run: |
+          vendor/bin/phpcs --standard=Magento2 \
+            --extensions=php,phtml \
+            --error-severity=10 \
+            --warning-severity=0 \
+            --ignore=vendor,Test \
+            --report=full \
+            .

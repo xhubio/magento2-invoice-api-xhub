@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="Xhubio_InvoiceApiXhub">
+    <description>
+        PHP Code Sniffer ruleset for the Invoice-api.xhub Magento 2 plugin.
+
+        Inherits the Magento2 standard. Severity 10 only — that is the
+        threshold the Adobe Commerce Marketplace technical review pipeline
+        applies. Lower-severity warnings are surfaced locally but do not
+        block submission.
+    </description>
+
+    <rule ref="Magento2"/>
+
+    <arg name="extensions" value="php,phtml"/>
+    <arg name="severity" value="10"/>
+    <arg name="report" value="full"/>
+    <arg name="colors"/>
+
+    <file>.</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/Test/_files/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+    <exclude-pattern>*/docs/*</exclude-pattern>
+</ruleset>

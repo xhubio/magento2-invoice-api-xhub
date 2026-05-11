@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<!--
+  Declarative schema for Xhubio_InvoiceApiXhub.
+
+  Magento 2.3+ migrated database setup from imperative InstallSchema /
+  UpgradeSchema scripts to declarative db_schema.xml — the Adobe Commerce
+  Marketplace technical review flags any InstallSchema-based module as
+  severity-10 obsolete. This file declares the same two tables that the
+  legacy Setup/InstallSchema.php would have created.
+
+  Whitelist (etc/db_schema_whitelist.json) tracks every column/constraint
+  this module owns so Magento knows which schema parts to manage on
+  setup:upgrade — required when a module ships declarative schema.
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="xhubio_invoice_seq"
+           resource="default"
+           engine="innodb"
+           comment="Invoice-api.xhub atomic sequence counter (period: all|YYYY|YYYY-MM)">
+        <column xsi:type="varchar"
+                name="period"
+                length="32"
+                nullable="false"
+                comment="Period key — 'all' | 'YYYY' | 'YYYY-MM'"/>
+        <column xsi:type="bigint"
+                name="current"
+                unsigned="true"
+                nullable="false"
+                default="0"
+                comment="Current sequence value"/>
+        <column xsi:type="timestamp"
+                name="updated_at"
+                on_update="true"
+                default="CURRENT_TIMESTAMP"
+                nullable="false"
+                comment="Last update timestamp"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="period"/>
+        </constraint>
+    </table>
+
+    <table name="xhubio_invoice_meta"
+           resource="default"
+           engine="innodb"
+           comment="Invoice-api.xhub per-order generation metadata">
+        <column xsi:type="int"
+                name="id"
+                unsigned="true"
+                nullable="false"
+                identity="true"
+                comment="Meta ID"/>
+        <column xsi:type="int"
+                name="order_id"
+                unsigned="true"
+                nullable="false"
+                comment="sales_order.entity_id"/>
+        <column xsi:type="varchar"
+                name="invoice_number"
+                length="64"
+                nullable="false"
+                comment="Generated invoice number"/>
+        <column xsi:type="varchar"
+                name="format"
+                length="32"
+                nullable="false"
+                comment="Format key (pdf|xrechnung|zugferd)"/>
+        <column xsi:type="varchar"
+                name="country"
+                length="2"
+                nullable="false"
+                comment="ISO 3166-1 alpha-2 country code"/>
+        <column xsi:type="varchar"
+                name="template_id"
+                length="36"
+                nullable="true"
+                comment="Template UUID if a custom template was used"/>
+        <column xsi:type="varchar"
+                name="api_hash"
+                length="64"
+                nullable="false"
+                comment="sha256(API response body) — idempotency"/>
+        <column xsi:type="varchar"
+                name="filename"
+                length="255"
+                nullable="false"
+                comment="Filename as returned by API"/>
+        <column xsi:type="varchar"
+                name="file_path"
+                length="512"
+                nullable="false"
+                comment="Path relative to media/invoice-api-xhub/"/>
+        <column xsi:type="timestamp"
+                name="generated_at"
+                default="CURRENT_TIMESTAMP"
+                nullable="false"
+                comment="Generation timestamp"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="XHUBIO_INVOICE_META_ORDER_ID">
+            <column name="order_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="XHUBIO_INVOICE_META_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="xhubio_invoice_meta"
+                    column="order_id"
+                    referenceTable="sales_order"
+                    referenceColumn="entity_id"
+                    onDelete="CASCADE"/>
+    </table>
+
+</schema>
