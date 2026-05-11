@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+  Admin menu entry.
+
+  We don't add a top-level menu item — the only admin UI is
+    Stores -> Configuration -> Sales -> Invoice-api.xhub
+  which is wired via etc/adminhtml/system.xml. Future versions may add
+  a dashboard widget or batch-generate page; the menu file is reserved
+  for that. Keeping it empty avoids a phantom orphan menu.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+    </menu>
+</config>

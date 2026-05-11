@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Admin routing for our adminhtml controllers.
+
+  Route id `invoiceapixhub` maps URLs of the form
+    /admin/invoiceapixhub/<controller>/<action>
+  to Controller/Adminhtml/<Controller>/<Action>.php.
+
+  We currently expose /admin/invoiceapixhub/order/download for the
+  on-disk-file download from the order-view-page block.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="invoiceapixhub" frontName="invoiceapixhub">
+            <module name="Xhubio_InvoiceApiXhub" before="Magento_Backend"/>
+        </route>
+    </router>
+</config>

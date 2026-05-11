@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  Access Control List for the module's admin capabilities.
+
+  Xhubio_InvoiceApiXhub::config  — required to view/edit module configuration
+                                    AND to use the manual "Generate" /
+                                    "Download" actions on an order. Without
+                                    this capability, the Download controller
+                                    rejects the request with 403.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Xhubio_InvoiceApiXhub::config"
+                                      title="Invoice-api.xhub"
+                                      translate="title"
+                                      sortOrder="100"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

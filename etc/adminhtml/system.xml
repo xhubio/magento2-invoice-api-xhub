@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<!--
+  Admin system configuration form (Stores -> Configuration -> Sales -> Invoice-api.xhub).
+
+  Section path: xhubio_invoice
+  ACL: Xhubio_InvoiceApiXhub::config (from acl.xml)
+
+  IMPORTANT: Format dropdown.
+  Only the 3 LIVE formats are exposed:
+    - pdf         (universal)
+    - xrechnung   (DE)
+    - zugferd     (DE/AT)
+  The 7 roadmap formats (Factur-X, FatturaPA, Facturae, ebInterface, UBL,
+  ISDOC, NAV) ship in the invoice-api.xhub.io service from Q3 2026; do NOT
+  add them to the dropdown before that or merchants will hit HTTP 4xx on
+  generate. (See memory/format_availability.md.)
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="xhubio_invoice"
+                 translate="label"
+                 sortOrder="900"
+                 showInDefault="1"
+                 showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>Invoice-api.xhub</label>
+            <tab>sales</tab>
+            <resource>Xhubio_InvoiceApiXhub::config</resource>
+
+            <group id="general"
+                   translate="label"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>General</label>
+
+                <field id="api_key"
+                       translate="label comment"
+                       type="obscure"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment><![CDATA[Get a key at <a href="https://console.invoice-api.xhub.io/api-keys" target="_blank">console.invoice-api.xhub.io/api-keys</a>.]]></comment>
+                </field>
+
+                <field id="base_url"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>API Base URL</label>
+                    <comment>Default: https://service.invoice-api.xhub.io (only change for self-hosted/sandbox testing).</comment>
+                </field>
+
+                <field id="country"
+                       translate="label"
+                       type="select"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Country</label>
+                    <source_model>Xhubio\InvoiceApiXhub\Model\Config\Source\Country</source_model>
+                </field>
+
+                <field id="format"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="40"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Format</label>
+                    <source_model>Xhubio\InvoiceApiXhub\Model\Config\Source\Format</source_model>
+                    <comment>Only PDF, XRechnung and ZUGFeRD are live today. 7 more formats arrive in Q3 2026.</comment>
+                </field>
+
+                <field id="trigger"
+                       translate="label"
+                       type="select"
+                       sortOrder="50"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Auto-Generate Trigger</label>
+                    <source_model>Xhubio\InvoiceApiXhub\Model\Config\Source\Trigger</source_model>
+                </field>
+
+                <field id="number_format"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="60"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Invoice Number Format</label>
+                    <comment><![CDATA[Tokens: {order_number}, {order_id}, {year}, {month}, {day}, {seq}, {seq:0000}. Example: INV-{year}-{seq:0000}]]></comment>
+                </field>
+
+                <field id="template_id"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>PDF Template ID (optional)</label>
+                    <comment><![CDATA[UUID of a custom template from <a href="https://console.invoice-api.xhub.io/pdf/templates" target="_blank">console.invoice-api.xhub.io/pdf/templates</a>. Leave blank to use the default.]]></comment>
+                </field>
+
+                <field id="attach_email"
+                       translate="label"
+                       type="select"
+                       sortOrder="80"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Attach to Order Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="seller"
+                   translate="label"
+                   sortOrder="20"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>Seller Details</label>
+
+                <field id="name" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Seller Name</label>
+                </field>
+                <field id="vat_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>VAT ID</label>
+                </field>
+                <field id="street" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Street</label>
+                </field>
+                <field id="postal_code" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Postal Code</label>
+                </field>
+                <field id="city" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>City</label>
+                </field>
+                <field id="country_code" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Country Code (ISO 3166-1 alpha-2)</label>
+                </field>
+                <field id="email" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Billing Email</label>
+                </field>
+            </group>
+
+            <group id="diagnostic"
+                   translate="label"
+                   sortOrder="30"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>Diagnostics</label>
+
+                <field id="effective_config"
+                       translate="label"
+                       type="label"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Effective Configuration</label>
+                    <frontend_model>Xhubio\InvoiceApiXhub\Block\Adminhtml\System\Config\EffectiveConfigField</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

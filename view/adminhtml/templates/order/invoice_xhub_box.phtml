@@ -1,0 +1,66 @@
+<?php
+/**
+ * Adminhtml — Invoice-api.xhub order info box.
+ *
+ * @var \Xhubio\InvoiceApiXhub\Block\Adminhtml\Order\InvoiceXhubBlock $block
+ */
+
+$order = $block->getOrder();
+if ($order === null) {
+    return;
+}
+
+$meta = $block->getMeta();
+$cfg = $block->getEffectiveConfig();
+$escaper = $block->getEscaper();
+?>
+<section class="admin__page-section xhubio-invoiceapixhub-box">
+    <div class="admin__page-section-title">
+        <span class="title"><?= /* @noEscape */ $escaper->escapeHtml(__('Invoice-api.xhub')) ?></span>
+    </div>
+
+    <div class="admin__page-section-content">
+        <?php if ($meta): ?>
+            <p>
+                <strong><?= /* @noEscape */ $escaper->escapeHtml(__('Invoice generated:')) ?></strong>
+                <?= /* @noEscape */ $escaper->escapeHtml((string) $meta['filename']) ?>
+            </p>
+            <ul style="margin: 0 0 12px 0; padding-left: 18px;">
+                <li><?= /* @noEscape */ $escaper->escapeHtml(__('Invoice number:')) ?> <code><?= /* @noEscape */ $escaper->escapeHtml((string) $meta['invoice_number']) ?></code></li>
+                <li><?= /* @noEscape */ $escaper->escapeHtml(__('Format:')) ?> <code><?= /* @noEscape */ $escaper->escapeHtml((string) $meta['format']) ?></code></li>
+                <li><?= /* @noEscape */ $escaper->escapeHtml(__('Country:')) ?> <code><?= /* @noEscape */ $escaper->escapeHtml((string) $meta['country']) ?></code></li>
+                <?php if (!empty($meta['template_id'])): ?>
+                    <li><?= /* @noEscape */ $escaper->escapeHtml(__('Template:')) ?> <code><?= /* @noEscape */ $escaper->escapeHtml((string) $meta['template_id']) ?></code></li>
+                <?php endif; ?>
+                <li><?= /* @noEscape */ $escaper->escapeHtml(__('Generated at:')) ?> <code><?= /* @noEscape */ $escaper->escapeHtml((string) $meta['generated_at']) ?></code></li>
+            </ul>
+            <p>
+                <a class="action-default scalable" href="<?= /* @noEscape */ $escaper->escapeUrl($block->getDownloadUrl()) ?>">
+                    <?= /* @noEscape */ $escaper->escapeHtml(__('Download')) ?>
+                </a>
+                <a class="action-default scalable" href="<?= /* @noEscape */ $escaper->escapeUrl($block->getGenerateUrl(true)) ?>"
+                   onclick="return confirm('<?= /* @noEscape */ $escaper->escapeJs((string) __('Re-generate the invoice for this order? The existing file will be overwritten.')) ?>');">
+                    <?= /* @noEscape */ $escaper->escapeHtml(__('Re-generate')) ?>
+                </a>
+            </p>
+        <?php else: ?>
+            <p><?= /* @noEscape */ $escaper->escapeHtml(__('No invoice generated yet for this order.')) ?></p>
+            <p>
+                <a class="action-primary scalable" href="<?= /* @noEscape */ $escaper->escapeUrl($block->getGenerateUrl()) ?>">
+                    <?= /* @noEscape */ $escaper->escapeHtml(__('Generate invoice')) ?>
+                </a>
+            </p>
+        <?php endif; ?>
+
+        <div style="margin-top: 16px; padding: 8px 12px; background: #f7f7f7; border: 1px solid #e2e2e2; border-radius: 3px;">
+            <strong style="display:block; margin-bottom: 4px;"><?= /* @noEscape */ $escaper->escapeHtml(__('Effective configuration')) ?></strong>
+            <code style="display:block; font-size: 11px; line-height: 1.5;">
+                country=<?= /* @noEscape */ $escaper->escapeHtml((string) $cfg['country']) ?>
+                | format=<?= /* @noEscape */ $escaper->escapeHtml((string) $cfg['format']) ?>
+                | trigger=<?= /* @noEscape */ $escaper->escapeHtml((string) $cfg['trigger']) ?>
+                | template=<?= /* @noEscape */ $escaper->escapeHtml((string) $cfg['templateId']) ?>
+                | attach_email=<?= /* @noEscape */ $escaper->escapeHtml($cfg['attachEmail'] ? 'yes' : 'no') ?>
+            </code>
+        </div>
+    </div>
+</section>

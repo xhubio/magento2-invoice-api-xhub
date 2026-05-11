@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Module declaration for Xhubio_InvoiceApiXhub.
+
+  The `sequence` block forces Magento to load this module AFTER
+  Magento_Sales so we can subscribe to sales_order_save_after and
+  sales_order_email_send_before events. Without the sequence dependency
+  our event listeners would race with sales-module bootstrapping.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Xhubio_InvoiceApiXhub" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Sales"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_Backend"/>
+        </sequence>
+    </module>
+</config>

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+  Event observers.
+
+  - sales_order_save_after          → trigger invoice generation when order
+                                       transitions to the configured state.
+                                       Both Observer/OrderSaveAfter does
+                                       idempotency check (skip if already
+                                       generated) and trigger-state matching.
+  - sales_order_email_send_before   → attach the stored invoice file to the
+                                       customer order email when `attach_email`
+                                       is enabled. (Note: the actual event name
+                                       used by core for attachments differs by
+                                       Magento version; this is the most common
+                                       hook for the customer order confirmation.)
+  - customer_delete_after           → GDPR — delete invoice meta + on-disk file.
+  - sales_order_delete_after        → GDPR — delete invoice meta + on-disk file
+                                       when an order is hard-deleted.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_order_save_after">
+        <observer name="xhubio_invoiceapixhub_order_save_after"
+                  instance="Xhubio\InvoiceApiXhub\Observer\OrderSaveAfter"/>
+    </event>
+    <event name="sales_order_email_send_before">
+        <observer name="xhubio_invoiceapixhub_email_send_before"
+                  instance="Xhubio\InvoiceApiXhub\Observer\EmailSendBefore"/>
+    </event>
+    <event name="customer_delete_after">
+        <observer name="xhubio_invoiceapixhub_customer_delete_after"
+                  instance="Xhubio\InvoiceApiXhub\Observer\CustomerDeleteAfter"/>
+    </event>
+    <event name="sales_order_delete_after">
+        <observer name="xhubio_invoiceapixhub_order_delete_after"
+                  instance="Xhubio\InvoiceApiXhub\Observer\OrderDeleteAfter"/>
+    </event>
+</config>

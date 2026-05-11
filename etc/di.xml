@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  Dependency Injection configuration.
+
+  No type overrides needed for MVP — all of our classes use constructor
+  injection of standard Magento framework services (Curl, LoggerInterface,
+  ScopeConfigInterface, ResourceConnection). DI defaults wire those.
+
+  Future: register a Magento\Framework\App\Cache\Type entry here for
+  the idempotency cache (see Observer/OrderSaveAfter), or a virtualType
+  for a dedicated logger channel (similar to how Magento_Payment defines
+  its own logger).
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+</config>

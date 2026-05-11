@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+  Default configuration values. These are written into the
+  `core_config_data` table on setup:upgrade and serve as the
+  fallback when a store-scope override is absent.
+
+  Mirrors the WooCommerce defaults:
+    - base_url     : invoice-api.xhub.io production
+    - country      : DE
+    - format       : xrechnung (one of the 3 live formats)
+    - trigger      : on_complete (fires once order reaches "complete" state)
+    - number_format: INV-{order_number}
+    - attach_email : 1 (yes)
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <xhubio_invoice>
+            <general>
+                <base_url>https://service.invoice-api.xhub.io</base_url>
+                <country>DE</country>
+                <format>xrechnung</format>
+                <trigger>on_complete</trigger>
+                <number_format>INV-{order_number}</number_format>
+                <attach_email>1</attach_email>
+            </general>
+            <seller>
+                <country_code>DE</country_code>
+            </seller>
+        </xhubio_invoice>
+    </default>
+</config>
