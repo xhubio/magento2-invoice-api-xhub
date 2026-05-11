@@ -16,17 +16,5 @@
     "psr-4": {
       "Xhubio\\InvoiceApiXhub\\": ""
     }
-  },
-  "keywords": [
-    "magento",
-    "magento2",
-    "magento-2",
-    "adobe-commerce",
-    "invoice",
-    "e-invoice",
-    "xrechnung",
-    "zugferd",
-    "facturx",
-    "peppol"
-  ]
+  }
 }

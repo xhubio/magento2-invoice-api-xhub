@@ -26,6 +26,10 @@
             </general>
             <seller>
                 <country_code>DE</country_code>
+                <iban></iban>
+                <bic></bic>
+                <bank_name></bank_name>
+                <account_holder></account_holder>
             </seller>
         </xhubio_invoice>
     </default>

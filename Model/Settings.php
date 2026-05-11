@@ -35,6 +35,10 @@ class Settings
     public const PATH_SELLER_CITY         = 'xhubio_invoice/seller/city';
     public const PATH_SELLER_COUNTRY_CODE = 'xhubio_invoice/seller/country_code';
     public const PATH_SELLER_EMAIL        = 'xhubio_invoice/seller/email';
+    public const PATH_SELLER_IBAN           = 'xhubio_invoice/seller/iban';
+    public const PATH_SELLER_BIC            = 'xhubio_invoice/seller/bic';
+    public const PATH_SELLER_BANK_NAME      = 'xhubio_invoice/seller/bank_name';
+    public const PATH_SELLER_ACCOUNT_HOLDER = 'xhubio_invoice/seller/account_holder';
 
     public const DEFAULT_BASE_URL = 'https://service.invoice-api.xhub.io';
 
@@ -135,6 +139,26 @@ class Settings
             'countryCode' => strtoupper((string) $this->scopeConfig->getValue(self::PATH_SELLER_COUNTRY_CODE, ScopeInterface::SCOPE_STORE, $storeId)),
             'email'       => (string) $this->scopeConfig->getValue(self::PATH_SELLER_EMAIL, ScopeInterface::SCOPE_STORE, $storeId),
         ];
+    }
+
+    public function getSellerIban(?int $storeId = null): string
+    {
+        return (string) $this->scopeConfig->getValue(self::PATH_SELLER_IBAN, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function getSellerBic(?int $storeId = null): string
+    {
+        return (string) $this->scopeConfig->getValue(self::PATH_SELLER_BIC, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function getSellerBankName(?int $storeId = null): string
+    {
+        return (string) $this->scopeConfig->getValue(self::PATH_SELLER_BANK_NAME, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function getSellerAccountHolder(?int $storeId = null): string
+    {
+        return (string) $this->scopeConfig->getValue(self::PATH_SELLER_ACCOUNT_HOLDER, ScopeInterface::SCOPE_STORE, $storeId);
     }
 
     /**

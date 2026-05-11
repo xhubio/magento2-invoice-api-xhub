@@ -119,7 +119,7 @@ class OrderMapper
     }
 
     /**
-     * @return array<string,string>
+     * @return array<string,mixed>
      */
     private function buildSeller(int $storeId): array
     {
@@ -135,7 +135,44 @@ class OrderMapper
             'vatId' => trim($seller['vatId']),
             'email' => trim($seller['email']),
         ], static function ($v) { return $v !== ''; });
-        return array_merge($required, $optional);
+        $result = array_merge($required, $optional);
+        $bankAccount = $this->buildSellerBankAccount($storeId, $required['name']);
+        if ($bankAccount !== null) {
+            $result['bankAccount'] = $bankAccount;
+        }
+        return $result;
+    }
+
+    /**
+     * Build the seller.bankAccount block when an IBAN is configured.
+     * Required for ZUGFeRD / Factur-X SEPA payment terms; optional for
+     * pure XRechnung B2G (Leitweg-ID covers the payment routing).
+     *
+     * @return array<string,string>|null
+     */
+    private function buildSellerBankAccount(int $storeId, string $sellerNameFallback): ?array
+    {
+        $iban = trim($this->settings->getSellerIban($storeId));
+        if ($iban === '') {
+            return null;
+        }
+        $bic = trim($this->settings->getSellerBic($storeId));
+        $bankName = trim($this->settings->getSellerBankName($storeId));
+        $holder = trim($this->settings->getSellerAccountHolder($storeId));
+        if ($holder === '') {
+            $holder = $sellerNameFallback;
+        }
+        $out = ['iban' => $iban];
+        if ($bic !== '') {
+            $out['bic'] = $bic;
+        }
+        if ($bankName !== '') {
+            $out['bankName'] = $bankName;
+        }
+        if ($holder !== '') {
+            $out['accountHolder'] = $holder;
+        }
+        return $out;
     }
 
     /**

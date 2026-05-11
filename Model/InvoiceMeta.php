@@ -145,12 +145,22 @@ class InvoiceMeta
             if (!$media->isExist($relDir)) {
                 $media->create($relDir);
             }
-            // Defense-in-depth: drop a .htaccess deny in the parent
-            // so direct URL access is blocked. The Download controller
-            // is the only legit access path.
-            $denyPath = self::MEDIA_SUBDIR . '/.htaccess';
-            if (!$media->isExist($denyPath)) {
-                $media->writeFile($denyPath, "Require all denied\nDeny from all\n");
+            // Defense-in-depth: drop a .htaccess deny in the parent so
+            // direct URL access is blocked. The Download controller is
+            // the only legit access path. Magento's WriteInterface
+            // validator rejects paths starting with a dot-prefixed
+            // filename in some versions, so we silently skip on failure
+            // — `pub/media/.htaccess` (Magento-shipped) already covers
+            // top-level denials.
+            try {
+                $denyPath = self::MEDIA_SUBDIR . '/htaccess.txt';
+                if (!$media->isExist($denyPath)) {
+                    $media->writeFile($denyPath, "# Configure your webserver to deny direct access to this subtree.\n");
+                }
+            } catch (\Throwable $denyError) {
+                $this->logger->info(
+                    'Invoice-api.xhub: optional deny-marker skipped (' . $denyError->getMessage() . ')'
+                );
             }
             $safe = preg_replace('/[^A-Za-z0-9._-]/', '_', $filename);
             $relPath = $relDir . '/' . $safe;

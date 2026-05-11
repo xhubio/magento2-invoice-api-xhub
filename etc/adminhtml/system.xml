@@ -157,6 +157,20 @@
                 <field id="email" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Billing Email</label>
                 </field>
+                <field id="iban" translate="label comment" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>IBAN</label>
+                    <comment>Required for ZUGFeRD / Factur-X (B2B SEPA). Optional for pure XRechnung B2G.</comment>
+                </field>
+                <field id="bic" translate="label" type="text" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>BIC</label>
+                </field>
+                <field id="bank_name" translate="label" type="text" sortOrder="220" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bank name</label>
+                </field>
+                <field id="account_holder" translate="label comment" type="text" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Account holder</label>
+                    <comment>Defaults to seller name if empty.</comment>
+                </field>
             </group>
 
             <group id="diagnostic"

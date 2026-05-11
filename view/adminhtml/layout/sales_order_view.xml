@@ -2,21 +2,23 @@
 <!--
   Inject the Invoice-api.xhub info block into the sales order view page.
 
-  Container target: `order_additional_info` (the canonical slot for
-  third-party order-view sidebar widgets; appears below the "Order
-  Comments History" block in standard Magento layouts).
+  Container target: `order_additional_info` exists in the standard core
+  layout (vendor/magento/module-sales/view/adminhtml/layout/sales_order_view.xml)
+  as a sibling of `extra_customer_info` inside `order_tab_info`. Both are
+  rendered under the Information tab.
 
-  If `order_additional_info` is not present (heavily customized themes),
-  the block silently falls off — won't break the page.
+  We intentionally do NOT set `layout="..."` on the <page> tag — that
+  would replace the core's layout setting and can blank the page.
+  Layout-merge keeps the original layout.
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
-      layout="admin-1column">
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="order_additional_info">
             <block class="Xhubio\InvoiceApiXhub\Block\Adminhtml\Order\InvoiceXhubBlock"
                    name="xhubio.invoiceapixhub.order.box"
-                   template="Xhubio_InvoiceApiXhub::order/invoice_xhub_box.phtml"/>
+                   template="Xhubio_InvoiceApiXhub::order/invoice_xhub_box.phtml"
+                   before="-"/>
         </referenceContainer>
     </body>
 </page>
